@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern E-Commerce Shop</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#333;
+    }
+
+    header{
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:20px;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    nav a:hover{
+      color:#ffd700;
+    }
+
+    .hero{
+      height:80vh;
+      background:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      position:relative;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:1;
+    }
+
+    .hero h1{
+      font-size:55px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:20px;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      padding:12px 25px;
+      background:#ffd700;
+      color:black;
+      text-decoration:none;
+      border-radius:30px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:white;
+      transform:scale(1.05);
+    }
+
+    section{
+      padding:70px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:38px;
+      color:#1e3c72;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+      text-align:center;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:#1e3c72;
+    }
+
+    .price{
+      color:#e63946;
+      font-size:22px;
+      font-weight:bold;
+      margin-bottom:15px;
+    }
+
+    .add-cart{
+      background:#1e3c72;
+      color:white;
+      border:none;
+      padding:10px 18px;
+      border-radius:25px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .add-cart:hover{
+      background:#ffd700;
+      color:black;
+    }
+
+    .cart-box{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:#1e3c72;
+      color:white;
+      padding:15px 20px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+      font-weight:bold;
+    }
+
+    .contact{
+      background:white;
+      border-radius:15px;
+      padding:40px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      max-width:700px;
+      margin:auto;
+    }
+
+    .contact input,
+    .contact textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      outline:none;
+    }
+
+    .contact button{
+      width:100%;
+      padding:15px;
+      border:none;
+      background:#1e3c72;
+      color:white;
+      font-size:18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .contact button:hover{
+      background:#ffd700;
+      color:black;
+    }
+
+    footer{
+      background:#1e3c72;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:38px;
+      }
+
+      nav{
+        display:flex;
+        gap:10px;
+      }
+
+      nav a{
+        margin-left:0;
+        font-size:14px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Mondares Shop</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Modern Online Shop</h1>
+      <p>Best gadgets and accessories for you</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <h2 class="section-title">Our Products</h2>
+
+    <div class="products">
+
+      <!-- ITEM 1 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80" alt="Smart Phone">
+
+        <div class="card-content">
+          <h3>Smart Phone</h3>
+          <div class="price">₱12,999</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80" alt="Headphones">
+
+        <div class="card-content">
+          <h3>Headphones</h3>
+          <div class="price">₱2,499</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80" alt="Smart Watch">
+
+        <div class="card-content">
+          <h3>Smart Watch</h3>
+          <div class="price">₱3,999</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80" alt="Laptop">
+
+        <div class="card-content">
+          <h3>Laptop</h3>
+          <div class="price">₱29,999</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=1200&q=80" alt="Gaming Mouse">
+
+        <div class="card-content">
+          <h3>Gaming Mouse</h3>
+          <div class="price">₱1,299</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button>Send Message</button>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <div class="cart-box">
+    🛒 Cart: <span id="cart-count">0</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 MyShop | All Rights Reserved</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    let cart = 0;
+
+    const buttons = document.querySelectorAll('.add-cart');
+    const cartCount = document.getElementById('cart-count');
+
+    buttons.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        cart++;
+        cartCount.innerText = cart;
+
+        button.innerText = "Added ✓";
+        button.style.background = "green";
+
+        setTimeout(() => {
+          button.innerText = "Add to Cart";
+          button.style.background = "#1e3c72";
+        }, 1000);
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
